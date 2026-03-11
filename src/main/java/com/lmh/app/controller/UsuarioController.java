@@ -11,6 +11,7 @@ import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import org.primefaces.PrimeFaces;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 
@@ -20,14 +21,8 @@ import org.springframework.stereotype.Component;
 @ViewScoped
 public class UsuarioController implements Serializable {
 
+    @Autowired
     private UsuarioService usuarioService;
-
-    public UsuarioController() {
-    }
-
-    public UsuarioController(UsuarioService usuarioService) {
-        this.usuarioService = usuarioService;
-    }
 
     private Usuario usuario;
     private List<Usuario> usuariosList = new ArrayList<>();
