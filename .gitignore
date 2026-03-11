@@ -1,0 +1,114 @@
+# ==========================================
+# Java / Maven
+# ==========================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# Maven wrapper
+# ==========================================
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ==========================================
+# IDEs - IntelliJ IDEA
+# ==========================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ==========================================
+# IDEs - Eclipse / NetBeans
+# ==========================================
+.classpath
+.project
+.settings/
+.factorypath
+nbproject/private/
+nb-configuration.xml
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ==========================================
+# IDEs - VS Code / Cursor
+# ==========================================
+.vscode/
+.cursor/
+
+# ==========================================
+# Sistema operativo - Windows
+# ==========================================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ==========================================
+# Sistema operativo - macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==========================================
+# Sistema operativo - Linux
+# ==========================================
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ==========================================
+# Logs y archivos temporales
+# ==========================================
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+
+# ==========================================
+# Configuración local / secretos
+# ==========================================
+*.env
+.env
+.env.*
+application-local.properties
+application-local.yml
+secrets.properties
+
+# ==========================================
+# H2 en memoria (archivos de persistencia si se usa modo file)
+# ==========================================
+h2*.db
+*.mv.db
+*.trace.db
+
+# ==========================================
+# Reportes y archivos generados
+# ==========================================
+*.jasper

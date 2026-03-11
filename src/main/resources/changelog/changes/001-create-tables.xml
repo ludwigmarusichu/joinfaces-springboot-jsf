@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001-create-table-usuario" author="lmh">
+        <createTable tableName="usuario">
+            <column name="id_usuario" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="usuario" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!--    <changeSet id="001-create-pt-area" author="patrimonio">-->
+    <!--        <createTable tableName="PT_AREA">-->
+    <!--            <column name="ID_AREA" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="AREA" type="VARCHAR(100)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-perfil" author="patrimonio">-->
+    <!--        <createTable tableName="PT_PERFIL">-->
+    <!--            <column name="ID_PERFIL" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="PERFIL" type="VARCHAR(100)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-menu" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MENU">-->
+    <!--            <column name="ID_MENU" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="MENU" type="VARCHAR(150)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_MENU_PADRE" type="INT" defaultValueNumeric="0">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="URL" type="VARCHAR(300)"/>-->
+    <!--            <column name="MENU_HABILITADO" type="INT" defaultValueNumeric="1">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="DESCRIPCION_MENU" type="VARCHAR(300)"/>-->
+    <!--            <column name="ICONO" type="VARCHAR(100)"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-deposito" author="patrimonio">-->
+    <!--        <createTable tableName="PT_DEPOSITO">-->
+    <!--            <column name="ID_DEPOSITO" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="DEPOSITO" type="VARCHAR(200)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="NRO_PISO" type="INT" defaultValueNumeric="1"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-estado-proceso" author="patrimonio">-->
+    <!--        <createTable tableName="PT_ESTADO_PROCESO">-->
+    <!--            <column name="ID_ESTADO_PROCESO" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ESTADO_PROCESO" type="VARCHAR(100)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="DESCRIPCION" type="VARCHAR(300)"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-personal" author="patrimonio">-->
+    <!--        <createTable tableName="PT_PERSONAL">-->
+    <!--            <column name="ID_PERSONAL" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="NOMBRE" type="VARCHAR(100)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="PATERNO" type="VARCHAR(100)"/>-->
+    <!--            <column name="MATERNO" type="VARCHAR(100)"/>-->
+    <!--            <column name="DNI" type="VARCHAR(15)">-->
+    <!--                <constraints unique="true"/>-->
+    <!--            </column>-->
+    <!--            <column name="CARGO" type="VARCHAR(150)"/>-->
+    <!--            <column name="CORREO" type="VARCHAR(200)"/>-->
+    <!--            <column name="ID_AREA" type="INT">-->
+    <!--                <constraints foreignKeyName="FK_PERSONAL_AREA"-->
+    <!--                             referencedTableName="PT_AREA"-->
+    <!--                             referencedColumnNames="ID_AREA"/>-->
+    <!--            </column>-->
+    <!--            <column name="FECHA_REGISTRO" type="DATE"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-usuario" author="patrimonio">-->
+    <!--        <createTable tableName="PT_USUARIO">-->
+    <!--            <column name="ID_USUARIO" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_PERSONAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_USUARIO_PERSONAL"-->
+    <!--                             referencedTableName="PT_PERSONAL"-->
+    <!--                             referencedColumnNames="ID_PERSONAL"/>-->
+    <!--            </column>-->
+    <!--            <column name="USUARIO" type="VARCHAR(100)">-->
+    <!--                <constraints nullable="false" unique="true"/>-->
+    <!--            </column>-->
+    <!--            <column name="CONTRASENA" type="VARCHAR(200)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_PERFIL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_USUARIO_PERFIL"-->
+    <!--                             referencedTableName="PT_PERFIL"-->
+    <!--                             referencedColumnNames="ID_PERFIL"/>-->
+    <!--            </column>-->
+    <!--            <column name="ACTIVO" type="CHAR(1)" defaultValue="1">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_DEPOSITO" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="CAMBIO_CONTRASENA" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="FECHA_REGISTRO" type="DATE"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-perfil-menu" author="patrimonio">-->
+    <!--        <createTable tableName="PT_PERFIL_MENU">-->
+    <!--            <column name="ID_PERFIL_MENU" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_PERFIL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_PERFIL_MENU_PERFIL"-->
+    <!--                             referencedTableName="PT_PERFIL"-->
+    <!--                             referencedColumnNames="ID_PERFIL"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_MENU" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_PERFIL_MENU_MENU"-->
+    <!--                             referencedTableName="PT_MENU"-->
+    <!--                             referencedColumnNames="ID_MENU"/>-->
+    <!--            </column>-->
+    <!--            <column name="LECTURA" type="CHAR(1)" defaultValue="1"/>-->
+    <!--            <column name="ESCRITURA" type="CHAR(1)" defaultValue="1"/>-->
+    <!--            <column name="ELIMINACION" type="CHAR(1)" defaultValue="1"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-menu-personalizado" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MENU_PERSONALIZADO">-->
+    <!--            <column name="ID_MENU_PERSONALIZADO" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_USUARIO" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MENU_PERS_USUARIO"-->
+    <!--                             referencedTableName="PT_USUARIO"-->
+    <!--                             referencedColumnNames="ID_USUARIO"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_MENU" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MENU_PERS_MENU"-->
+    <!--                             referencedTableName="PT_MENU"-->
+    <!--                             referencedColumnNames="ID_MENU"/>-->
+    <!--            </column>-->
+    <!--            <column name="LECTURA" type="CHAR(1)" defaultValue="1"/>-->
+    <!--            <column name="ESCRITURA" type="CHAR(1)" defaultValue="1"/>-->
+    <!--            <column name="ELIMINACION" type="CHAR(1)" defaultValue="1"/>-->
+    <!--            <column name="ID_USUARIO_REGISTRO" type="INT"/>-->
+    <!--            <column name="FECHA_REGISTRO" type="DATE"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-caja" author="patrimonio">-->
+    <!--        <createTable tableName="PT_CAJA">-->
+    <!--            <column name="ID_CAJA" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="NRO_CAJA" type="VARCHAR(50)"/>-->
+    <!--            <column name="CODIGO_MEMO" type="VARCHAR(100)"/>-->
+    <!--            <column name="CODIGO_LISTADO" type="VARCHAR(100)"/>-->
+    <!--            <column name="SALA" type="VARCHAR(200)">-->
+    <!--                <constraints nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="NRO_EJEMPLARES" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="NRO_VOLUMENES" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="ID_DEPOSITO" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="ID_USUARIO" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_CAJA_USUARIO"-->
+    <!--                             referencedTableName="PT_USUARIO"-->
+    <!--                             referencedColumnNames="ID_USUARIO"/>-->
+    <!--            </column>-->
+    <!--            <column name="FECHA_REGISTRO" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-area-caja-estado" author="patrimonio">-->
+    <!--        <createTable tableName="PT_AREA_CAJA_ESTADO">-->
+    <!--            <column name="ID_AREA_CAJA_ESTADO" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_CAJA" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_ACE_CAJA"-->
+    <!--                             referencedTableName="PT_CAJA"-->
+    <!--                             referencedColumnNames="ID_CAJA"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_AREA" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_ACE_AREA"-->
+    <!--                             referencedTableName="PT_AREA"-->
+    <!--                             referencedColumnNames="ID_AREA"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_ESTADO_PROCESO" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_ACE_ESTADO"-->
+    <!--                             referencedTableName="PT_ESTADO_PROCESO"-->
+    <!--                             referencedColumnNames="ID_ESTADO_PROCESO"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_USUARIO" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_ACE_USUARIO"-->
+    <!--                             referencedTableName="PT_USUARIO"-->
+    <!--                             referencedColumnNames="ID_USUARIO"/>-->
+    <!--            </column>-->
+    <!--            <column name="FECHA_REGISTRO" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-documental" author="patrimonio">-->
+    <!--        <createTable tableName="PT_DOCUMENTAL">-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="ID_CAJA" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_DOCUMENTAL_CAJA"-->
+    <!--                             referencedTableName="PT_CAJA"-->
+    <!--                             referencedColumnNames="ID_CAJA"/>-->
+    <!--            </column>-->
+    <!--            <column name="MFN" type="VARCHAR(100)"/>-->
+    <!--            <column name="A082" type="VARCHAR(200)"/>-->
+    <!--            <column name="A082_2" type="VARCHAR(100)"/>-->
+    <!--            <column name="A084" type="VARCHAR(200)"/>-->
+    <!--            <column name="FECHA_REGISTRO" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc017" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC017">-->
+    <!--            <column name="ID_MARC017" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(200)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC017_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc100" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC100">-->
+    <!--            <column name="ID_MARC100" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(500)"/>-->
+    <!--            <column name="D" type="VARCHAR(200)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC100_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc245" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC245">-->
+    <!--            <column name="ID_MARC245" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(500)"/>-->
+    <!--            <column name="B" type="VARCHAR(500)"/>-->
+    <!--            <column name="C" type="VARCHAR(500)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC245_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc250" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC250">-->
+    <!--            <column name="ID_MARC250" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(200)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC250_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc260" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC260">-->
+    <!--            <column name="ID_MARC260" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(300)"/>-->
+    <!--            <column name="B" type="VARCHAR(300)"/>-->
+    <!--            <column name="C" type="VARCHAR(100)"/>-->
+    <!--            <column name="E" type="VARCHAR(300)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC260_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc300" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC300">-->
+    <!--            <column name="ID_MARC300" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(300)"/>-->
+    <!--            <column name="B" type="VARCHAR(300)"/>-->
+    <!--            <column name="C" type="VARCHAR(300)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC300_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc500" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC500">-->
+    <!--            <column name="ID_MARC500" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(1000)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC500_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-marc504" author="patrimonio">-->
+    <!--        <createTable tableName="PT_MARC504">-->
+    <!--            <column name="ID_MARC504" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A" type="VARCHAR(1000)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_MARC504_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+    <!--    <changeSet id="001-create-pt-ejemplar" author="patrimonio">-->
+    <!--        <createTable tableName="PT_EJEMPLAR">-->
+    <!--            <column name="ID_EJEMPLAR" type="INT" autoIncrement="true">-->
+    <!--                <constraints primaryKey="true" nullable="false"/>-->
+    <!--            </column>-->
+    <!--            <column name="A583" type="VARCHAR(200)"/>-->
+    <!--            <column name="B583" type="VARCHAR(200)"/>-->
+    <!--            <column name="C583" type="VARCHAR(200)"/>-->
+    <!--            <column name="K583" type="VARCHAR(200)"/>-->
+    <!--            <column name="X583" type="VARCHAR(200)"/>-->
+    <!--            <column name="A852" type="VARCHAR(200)"/>-->
+    <!--            <column name="B852" type="VARCHAR(200)"/>-->
+    <!--            <column name="C852" type="VARCHAR(300)"/>-->
+    <!--            <column name="H852" type="VARCHAR(200)"/>-->
+    <!--            <column name="I852" type="VARCHAR(200)"/>-->
+    <!--            <column name="J852" type="VARCHAR(200)"/>-->
+    <!--            <column name="P852" type="VARCHAR(200)"/>-->
+    <!--            <column name="Q852" type="VARCHAR(200)"/>-->
+    <!--            <column name="CAMPO852_3" type="VARCHAR(300)"/>-->
+    <!--            <column name="ID_DOCUMENTAL" type="INT">-->
+    <!--                <constraints nullable="false"-->
+    <!--                             foreignKeyName="FK_EJEMPLAR_DOCUMENTAL"-->
+    <!--                             referencedTableName="PT_DOCUMENTAL"-->
+    <!--                             referencedColumnNames="ID_DOCUMENTAL"/>-->
+    <!--            </column>-->
+    <!--            <column name="NRO_INGRESO" type="VARCHAR(100)"/>-->
+    <!--            <column name="CODIGO_BARRAS" type="VARCHAR(100)"/>-->
+    <!--            <column name="VALIDADO" type="INT" defaultValueNumeric="0"/>-->
+    <!--            <column name="ID_USUARIO_VALIDADO" type="INT"/>-->
+    <!--            <column name="FECHA_VALIDADO" type="TIMESTAMP"/>-->
+    <!--        </createTable>-->
+    <!--    </changeSet>-->
+
+</databaseChangeLog>

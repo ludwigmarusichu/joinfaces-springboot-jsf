@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:faces="jakarta.faces"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:pt="jakarta.faces.passthrough"
+      xmlns:cc="jakarta.faces.composite"
+      xmlns:c="jakarta.tags.core"
+      xmlns:p="primefaces"
+      xmlns:fn="jakarta.tags.functions">
+<h:head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="apple-mobile-web-app-capable"  content="yes"/>
+    <title>CRUD USUARIO | SB - JSF</title>
+    <h:outputStylesheet library="assets" name="css/layout.css"/>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.1/primeflex.min.css"/>
+</h:head>
+<h:body>
+    <div class="layout-wrapper">
+        <div class="layout-content">
+            <div class="m-4">
+                <div class="flex justify-content-center flex-wrap">
+                    <div class="flex align-items-center justify-content-center font-bold">
+                        JOINFACES + JSF
+                    </div>
+                </div>
+                <div class="grid">
+                    <div class="col-12">
+                        <h:form id="form">
+                            <p:growl id="messages" showDetail="true" autoUpdate="true" closable="true" redisplay="false"/>
+
+                            <p:toolbar>
+                                <p:toolbarGroup>
+                                    <p:commandButton value="New" icon="pi pi-plus"
+                                                     actionListener="#{usuarioController.nuevo()}"
+                                                     update=":dialogs:datosUsuario"
+                                                     oncomplete="PF('dlgUsuario').show()"
+                                                     styleClass="ui-button-success" style="margin-right: .5rem">
+                                        <p:resetInput target=":dialogs:datosUsuario"/>
+                                    </p:commandButton>
+                                </p:toolbarGroup>
+                            </p:toolbar>
+
+                            <p:dataTable id="tblUsuarios" var="u" value="#{usuarioController.obtenerUsuarios()}"
+                                         widgetVar="dtUsuarios"
+                                         reflow="true" styleClass="products-table"
+                                         paginator="true" rows="10"
+                                         paginatorPosition="bottom"
+                                         emptyMessage="No se encontraron registros">
+
+                                <p:column filterStyle="display:none"  headerText="Nombre" style="text-align: center;">
+                                    <h:outputText value="#{u.usuario}"/>
+                                </p:column>
+                                <p:column filterStyle="display:none"  headerText="Clave" style="text-align: center;">
+                                    <h:outputText value="#{u.password}"/>
+                                </p:column>
+                                <p:column filterStyle="display:none"  headerText="Modificar / Borrar"  style="text-align: center;">
+                                    <p:commandButton icon="pi pi-pencil"
+                                                     update=":dialogs:datosUsuario"
+                                                     oncomplete="PF('dlgUsuario').show()"
+                                                     styleClass="edit-button rounded-button ui-button-success"
+                                                     process="@this">
+                                        <f:setPropertyActionListener value="#{u}" target="#{usuarioController.usuario}"/>
+                                        <p:resetInput target=":dialogs:datosUsuario"/>
+                                    </p:commandButton>
+
+                                    <p:commandButton class="ui-button-warning rounded-button" icon="pi pi-trash"
+                                                     process="@this"
+                                                     oncomplete="PF('dlgEliminarUsuario').show()">
+                                        <f:setPropertyActionListener value="#{u}" target="#{usuarioController.usuario}"/>
+                                    </p:commandButton>
+                                </p:column>
+
+                            </p:dataTable>
+
+                        </h:form>
+
+                        <h:form id="dialogs">
+                            <p:dialog header="Detalle de usuario" showEffect="fade" modal="true"
+                                      widgetVar="dlgUsuario" responsive="true">
+                                <p:outputPanel id="datosUsuario" class="ui-fluid">
+                                    <p:outputPanel rendered="#{not empty usuarioController.usuario}">
+                                        <div class="field">
+                                            <p:outputLabel for="name">Nombre</p:outputLabel>
+                                            <p:inputText id="name" value="#{usuarioController.usuario.usuario}" required="true"/>
+                                        </div>
+                                        <div class="field">
+                                            <p:outputLabel for="name">Clave</p:outputLabel>
+                                            <p:password id="password" value="#{usuarioController.usuario.password}" required="true"/>
+                                        </div>
+                                    </p:outputPanel>
+                                </p:outputPanel>
+                                <f:facet name="footer">
+                                    <p:commandButton value="Guardar" icon="pi pi-check"
+                                                     actionListener="#{usuarioController.guardar()}"
+                                                     update="datosUsuario"
+                                                     process="datosUsuario @this"/>
+                                    <p:commandButton value="Cancelar" icon="pi pi-times"
+                                                     onclick="PF('dlgUsuario').hide()"
+                                                     class="ui-button-secondary" type="button"/>
+                                </f:facet>
+                            </p:dialog>
+
+                            <p:confirmDialog widgetVar="dlgEliminarUsuario"
+                                             showEffect="fade" width="300"
+                                             message="Borrar este usuario?" header="Confirm" severity="warn">
+                                <p:commandButton value="Yes" icon="pi pi-check"
+                                                 actionListener="#{usuarioController.eliminar()}"
+                                                 process="@this"
+                                                 oncomplete="PF('dlgEliminarUsuario').hide()"/>
+                                <p:commandButton value="No" type="button" styleClass="ui-button-secondary"
+                                                 icon="pi pi-times"
+                                                 onclick="PF('dlgEliminarUsuario').hide()"/>
+                            </p:confirmDialog>
+
+                        </h:form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</h:body>
+
+</html>
